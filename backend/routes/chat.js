@@ -4,8 +4,10 @@ const router = express.Router();
 const { retrieveRelevantChunks } = require("../utils/retriever");
 const knowledgeBase = require("../data/knowledgeBase");
 
-const GEMINI_MODEL = "gemini-2.0-flash";
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+// Groq: free tier, no billing/credit card required, and it's built on
+// dedicated inference hardware so responses come back very fast.
+const GROQ_MODEL = "llama-3.1-8b-instant";
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 const OFF_TOPIC_REPLY =
   "That's a bit outside what I can help with here — I can only answer " +
@@ -49,8 +51,8 @@ router.post("/", async (req, res) => {
         .json({ error: "Message is too long (max 500 characters)." });
     }
 
-    if (!process.env.GEMINI_API_KEY) {
-      console.error("GEMINI_API_KEY is not set");
+    if (!process.env.GROQ_API_KEY) {
+      console.error("GROQ_API_KEY is not set");
       return res.status(500).json({
         error: "Chatbot is not configured yet. Please try again later.",
       });
@@ -59,9 +61,6 @@ router.post("/", async (req, res) => {
     // --- RETRIEVAL STEP ---
     const relevantChunks = retrieveRelevantChunks(message, 4);
 
-    // If literally nothing in the knowledge base overlaps with the
-    // question, short-circuit and don't even call the LLM — saves latency
-    // and guarantees off-topic questions never get answered.
     if (relevantChunks.length === 0) {
       return res.status(200).json({ reply: OFF_TOPIC_REPLY });
     }
@@ -84,30 +83,26 @@ CONTEXT:
 ${context}`;
 
     const response = await axios.post(
-      `${GEMINI_URL}?key=${process.env.GEMINI_API_KEY}`,
+      GROQ_URL,
       {
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: message }],
-          },
+        model: GROQ_MODEL,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: message },
         ],
-        systemInstruction: {
-          parts: [{ text: systemPrompt }],
-        },
-        generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: 300,
-        },
+        temperature: 0.4,
+        max_tokens: 300,
       },
       {
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+        },
         timeout: 15000,
       }
     );
 
-    const reply =
-      response.data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    const reply = response.data?.choices?.[0]?.message?.content?.trim();
 
     if (!reply) {
       return res.status(200).json({
