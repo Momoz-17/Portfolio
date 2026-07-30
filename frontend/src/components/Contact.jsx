@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaPaperPlane, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub } from "react-icons/fa";
+import { FaPaperPlane, FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub, FaPhoneAlt } from "react-icons/fa";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", msg: "" });
@@ -54,6 +54,7 @@ export default function Contact() {
             </p>
             
             <div className="space-y-4">
+              {/* Email Link */}
               <a 
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=mohitvijaygupta17@gmail.com" 
                 target="_blank"
@@ -70,7 +71,24 @@ export default function Contact() {
                   </p>
                 </div>
               </a>
+
+              {/* Phone Link */}
+              <a 
+                href="tel:+919819365687" 
+                className="flex items-center gap-4 group/item w-fit cursor-pointer"
+              >
+                <div className="p-4 bg-blue-500/10 rounded-2xl text-blue-500 group-hover/item:bg-blue-500 group-hover/item:text-white transition-all duration-300 shadow-lg shadow-blue-500/5">
+                  <FaPhoneAlt size={20} />
+                </div>
+                <div>
+                  <p className="text-sm opacity-60">Call me at</p>
+                  <p className="font-semibold group-hover/item:text-blue-500 transition-colors">
+                    +91 9819365687
+                  </p>
+                </div>
+              </a>
               
+              {/* Location Card */}
               <div className="flex items-center gap-4">
                 <div className="p-4 bg-blue-500/10 rounded-2xl text-blue-500">
                   <FaMapMarkerAlt size={20} />
