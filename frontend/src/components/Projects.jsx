@@ -118,8 +118,8 @@ export default function Projects() {
                   <h3 className="text-xl font-bold leading-tight">{p.title}</h3>
                 </div>
 
-                {/* Description */}
-                <p className="text-neutral-400 dark:text-neutral-600 mb-6 text-sm md:text-base leading-relaxed h-24 overflow-hidden">
+                {/* Description: Replaced rigid h-24 with smart line clamping */}
+                <p className="text-neutral-400 dark:text-neutral-600 mb-6 text-sm md:text-base leading-relaxed line-clamp-3 min-h-[4.5rem]">
                   {p.desc}
                 </p>
 
