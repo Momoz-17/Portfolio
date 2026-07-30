@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 import Experience from "./components/Experience";
 import Certificates from "./components/Certificates";
 import Batch from "./components/Batch";
+import ChatWidget from "./components/ChatWidget";
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
       <Batch />
       <Contact />
       <Footer />
+      <ChatWidget />
     </>
   );
 }

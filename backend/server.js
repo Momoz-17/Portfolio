@@ -37,6 +37,7 @@ app.use(express.json());
 
 // Define Routes
 app.use('/api/contact', require('./routes/contact.js'));
+app.use('/api/chat', require('./routes/chat.js'));   // 👈 NEW LINE
 
 const PORT = process.env.PORT || 5000;
 
