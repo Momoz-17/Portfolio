@@ -3,4 +3,8 @@
 @theme {
   --color-brand-primary: #38bdf8; /* Cyber Blue */
   --color-brand-hover: #0ea5e9;
+  --color-brand-active: #0284c7;
+  --color-brand-focus: #0369a1;
+  --color-brand-text: #ffffff;
+  --color-brand-background: #1e293b; /* Dark Blue */ 
 }
