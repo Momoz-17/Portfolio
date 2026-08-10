@@ -1,4 +1,5 @@
 import React from 'react';
+import { Tilt } from './core/Tilt';
 import { FaCode, FaLayerGroup, FaDatabase, FaTools } from 'react-icons/fa';
 
 const skillCategories = [
@@ -39,34 +40,36 @@ export default function Skills() {
         </h2>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skillCategories.map((category, i) => (
-            <div 
-              key={i}
-              className="bg-neutral-800/50 dark:bg-white/50 backdrop-blur-md border border-neutral-700 dark:border-gray-200 p-6 rounded-3xl shadow-xl hover:border-blue-500/50 transition-all duration-300 group"
-            >
-              {/* Category Header */}
-              <div className="flex items-center gap-3 mb-6">
-                <div className="text-2xl p-2 bg-neutral-700 dark:bg-gray-100 rounded-xl group-hover:scale-110 transition-transform">
-                  {category.icon}
+        <Tilt rotationFactor={8}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {skillCategories.map((category, i) => (
+              <div 
+                key={i}
+                className="bg-neutral-800/50 dark:bg-white/50 backdrop-blur-md border border-neutral-700 dark:border-gray-200 p-6 rounded-3xl shadow-xl hover:border-blue-500/50 transition-all duration-300 group"
+              >
+                {/* Category Header */}
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="text-2xl p-2 bg-neutral-700 dark:bg-gray-100 rounded-xl group-hover:scale-110 transition-transform">
+                    {category.icon}
+                  </div>
+                  <h3 className="text-lg font-bold">{category.title}</h3>
                 </div>
-                <h3 className="text-lg font-bold">{category.title}</h3>
-              </div>
 
-              {/* Skills Tags */}
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
-                  <span 
-                    key={skill}
-                    className="px-3 py-1.5 text-xs font-semibold bg-neutral-700/50 dark:bg-gray-200/50 border border-neutral-600 dark:border-gray-300 rounded-lg hover:bg-blue-500/10 hover:border-blue-500/30 hover:text-blue-400 dark:hover:text-blue-600 transition-all cursor-default"
-                  >
-                    {skill}
-                  </span>
-                ))}
+                {/* Skills Tags */}
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <span 
+                      key={skill}
+                      className="px-3 py-1.5 text-xs font-semibold bg-neutral-700/50 dark:bg-gray-200/50 border border-neutral-600 dark:border-gray-300 rounded-lg hover:bg-blue-500/10 hover:border-blue-500/30 hover:text-blue-400 dark:hover:text-blue-600 transition-all cursor-default"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Tilt>
       </div>
     </section>
   );

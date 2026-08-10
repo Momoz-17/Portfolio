@@ -1,4 +1,5 @@
 import React from 'react';
+import { Tilt } from './core/Tilt';
 
 const batchData = [
   {
@@ -38,43 +39,45 @@ const Batch = () => {
         </h2>
 
         {/* Grid System */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center max-w-5xl mx-auto">
-          {batchData.map((batch) => (
-            <div 
-              key={batch.id} 
-              className="relative bg-[#18181b]/60 border border-zinc-800/80 p-8 rounded-2xl flex flex-col justify-between shadow-xl transition-all duration-300 hover:border-blue-500/40 hover:-translate-y-1"
-            >
-              <div className="flex justify-between items-start mb-6">
-                {batch.icon}
-                <span className="text-blue-500/70 text-xl">🏅</span>
-              </div>
+        <Tilt rotationFactor={8}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center max-w-5xl mx-auto">
+            {batchData.map((batch) => (
+              <div 
+                key={batch.id} 
+                className="relative bg-[#18181b]/60 border border-zinc-800/80 p-8 rounded-2xl flex flex-col justify-between shadow-xl transition-all duration-300 hover:border-blue-500/40 hover:-translate-y-1"
+              >
+                <div className="flex justify-between items-start mb-6">
+                  {batch.icon}
+                  <span className="text-blue-500/70 text-xl">🏅</span>
+                </div>
 
-              <div className="mb-8">
-                <h3 className="text-xl font-bold text-white leading-snug mb-2">
-                  {batch.title}
-                </h3>
-                <p className="text-blue-400 font-medium text-sm">
-                  {batch.issuer}
-                </p>
-              </div>
+                <div className="mb-8">
+                  <h3 className="text-xl font-bold text-white leading-snug mb-2">
+                    {batch.title}
+                  </h3>
+                  <p className="text-blue-400 font-medium text-sm">
+                    {batch.issuer}
+                  </p>
+                </div>
 
-              <div>
-                <a 
-                  href={batch.badgeFile} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-zinc-800/50 hover:bg-zinc-800 text-zinc-300 hover:text-white font-medium text-xs px-4 py-2.5 rounded-lg border border-zinc-700/60 transition-colors duration-200"
-                >
-                  <span>View Badge</span>
-                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-              </div>
+                <div>
+                  <a 
+                    href={batch.badgeFile} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-zinc-800/50 hover:bg-zinc-800 text-zinc-300 hover:text-white font-medium text-xs px-4 py-2.5 rounded-lg border border-zinc-700/60 transition-colors duration-200"
+                  >
+                    <span>View Badge</span>
+                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
 
-            </div>
-          ))}
-        </div>
+              </div>
+            ))}
+          </div>
+        </Tilt>
 
       </div>
     </section>

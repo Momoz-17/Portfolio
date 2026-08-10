@@ -1,4 +1,5 @@
 import React from 'react';
+import { Tilt } from './core/Tilt';
 import { 
   FaGithub, 
   FaExternalLinkAlt, 
@@ -105,64 +106,66 @@ export default function Projects() {
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((p, i) => (
-            <div 
-              key={i} 
-              className="group relative bg-neutral-800/50 dark:bg-white/50 backdrop-blur-md border border-neutral-700 dark:border-gray-200 p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                {/* Icon & Title */}
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="text-3xl bg-neutral-700 dark:bg-gray-200 p-3 rounded-2xl flex-shrink-0">
-                    {p.icon}
+            <Tilt key={i} rotationFactor={10} className="h-full">
+              <div 
+                key={i} 
+                className="group relative bg-neutral-800/50 dark:bg-white/50 backdrop-blur-md border border-neutral-700 dark:border-gray-200 p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  {/* Icon & Title */}
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="text-3xl bg-neutral-700 dark:bg-gray-200 p-3 rounded-2xl flex-shrink-0">
+                      {p.icon}
+                    </div>
+                    <h3 className="text-xl font-bold leading-tight">{p.title}</h3>
                   </div>
-                  <h3 className="text-xl font-bold leading-tight">{p.title}</h3>
+
+                  {/* Description: Completely un-clamped so full text naturally displays */}
+                  <p className="text-neutral-400 dark:text-neutral-600 mb-6 text-sm md:text-base leading-relaxed">
+                    {p.desc}
+                  </p>
+
+                  {/* Tech Stack Tags */}
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {p.tech.map((tag) => (
+                      <span 
+                        key={tag} 
+                        className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-400 dark:text-blue-600 rounded-md"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
-                {/* Description: Completely un-clamped so full text naturally displays */}
-                <p className="text-neutral-400 dark:text-neutral-600 mb-6 text-sm md:text-base leading-relaxed">
-                  {p.desc}
-                </p>
-
-                {/* Tech Stack Tags */}
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {p.tech.map((tag) => (
-                    <span 
-                      key={tag} 
-                      className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-400 dark:text-blue-600 rounded-md"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Links Footer Container */}
-              <div className="flex items-center justify-between mt-auto pt-4 border-t border-neutral-700/30 dark:border-gray-200/50">
-                {/* GitHub Link */}
-                <a
-                  href={p.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-bold text-xs text-blue-400 dark:text-blue-600 hover:text-blue-300 dark:hover:text-blue-800 transition-colors"
-                >
-                  <FaGithub className="text-base" />
-                  <span>GitHub</span>
-                </a>
-
-                {/* Conditional Live Demo Link */}
-                {p.liveLink && (
+                {/* Links Footer Container */}
+                <div className="flex items-center justify-between mt-auto pt-4 border-t border-neutral-700/30 dark:border-gray-200/50">
+                  {/* GitHub Link */}
                   <a
-                    href={p.liveLink}
+                    href={p.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-bold text-xs text-emerald-400 dark:text-emerald-600 hover:text-emerald-300 dark:hover:text-emerald-700 transition-colors"
+                    className="inline-flex items-center gap-1.5 font-bold text-xs text-blue-400 dark:text-blue-600 hover:text-blue-300 dark:hover:text-blue-800 transition-colors"
                   >
-                    <span>Live Demo</span>
-                    <FaExternalLinkAlt className="text-[10px]" />
+                    <FaGithub className="text-base" />
+                    <span>GitHub</span>
                   </a>
-                )}
+
+                  {/* Conditional Live Demo Link */}
+                  {p.liveLink && (
+                    <a
+                      href={p.liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-bold text-xs text-emerald-400 dark:text-emerald-600 hover:text-emerald-300 dark:hover:text-emerald-700 transition-colors"
+                    >
+                      <span>Live Demo</span>
+                      <FaExternalLinkAlt className="text-[10px]" />
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
+            </Tilt>
           ))}
         </div>
       </div>
