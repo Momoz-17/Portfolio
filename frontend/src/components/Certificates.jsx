@@ -1,5 +1,5 @@
 import React from 'react';
-import { Tilt } from './core/Tilt';
+import { Tilt } from './core/tilt';
 import { FaAward, FaExternalLinkAlt, FaPython, FaAws, FaCode } from 'react-icons/fa';
 
 const certificates = [
