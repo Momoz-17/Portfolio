@@ -1,0 +1,53 @@
+[
+  {
+    "id": "bio",
+    "title": "SUMMARY",
+    "page": 1,
+    "text": "Computer Engineer passionate about building practical, user-focused applications and turning ideas into real-world solutions. Experienced in developing and deploying full-stack web platforms and mobile applications."
+  },
+  {
+    "id": "intern",
+    "title": "EXPERIENCE",
+    "page": 1,
+    "text": "iTechFoundry Private Limited 17/08/2026 - 16/11/2026 Software Engineering Intern"
+  },
+  {
+    "id": "skills",
+    "title": "SKILLS",
+    "page": 1,
+    "text": "Languages: JavaScript, TypeScript, Python. Libraries & Framework: React.js, Tailwind CSS, Bootstrap, Node.js, Express.js, Mongoose, NativeWind, Playwright, Jest, Zod. Mobile: React Native, Kotlin. Databases: MongoDB, MySQL, PostgreSQL. Cloud & Hosting: AWS, Firebase, Supabase, Render, Docker. DevOps & Version Control: Git, GitHub. Dev Tools & Integrations: VS Code, Postman, PgAdmin, Cloudinary, Brevo, Socket.io. Other Skills: REST APIs, JWT Authentication, Redux, Context API, swagger."
+  },
+  {
+    "id": "project-3",
+    "title": "Community Connect: Local Helper and Complaint System",
+    "page": 1,
+    "text": "A comprehensive MERN stack solution designed to address and solve real-world challenges within modern residential societies. Designed responsive React frontend interfaces and engineered secure Node/Express REST APIs with MongoDB database schemas for community workflows and user authentication.",
+    "project": true
+  },
+  {
+    "id": "project-4",
+    "title": "Misty Bakers",
+    "page": 1,
+    "text": "Full-stack MERN cake ordering platform with Google OAuth (Firebase), Cloudinary image uploads, admin dashboard, and animated responsive UI; built with React, TypeScript, Node.js/Express, MongoDB, and Tailwind CSS, deployed on Render.",
+    "project": true
+  },
+  {
+    "id": "project-5",
+    "title": "Instants - Full-Stack Social Media App",
+    "page": 1,
+    "text": "Built and deployed a full-stack social media mobile app enabling users to share posts, follow others, and engage through likes and comments. Tech stack used are React Native, Expo and Typescript. Implemented secure authentication, real-time database interactions, and cloud image storage using Supabase (PostgreSQL, Auth, Storage). Deployed as an installable Android build via EAS Build with OTA update support for rapid iteration.",
+    "project": true
+  },
+  {
+    "id": "education",
+    "title": "EDUCATION",
+    "page": 1,
+    "text": "Shree L.R. Tiwari College of Engineering (Mumbai University) 2022 - 2026 Bachelor of Engineering in Computer Science (CGPA: 7.94) Divine Child High School and Junior College 2020 - 2022 HSC in Science PCMB (68%) St. Anthony’s High School 2008 - 2020 SSC (79%)"
+  },
+  {
+    "id": "extra",
+    "title": "ADDITIONAL INFORMATION",
+    "page": 1,
+    "text": "Other Skills: Creativity, Critical Thinking, Communication, Problem-solving, Quick learner. Languages: English, Hindi. Certifications: Python for Data Science (NPTEL), AWS Academy Cloud Foundations (AWS Academy), Full Stack Developer Bootcamp (GeeksforGeeks)."
+  }
+]
