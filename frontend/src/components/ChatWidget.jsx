@@ -12,6 +12,10 @@ import {
 } from 'lucide-react';
 
 
+// ====================================
+// API CONFIGURATION
+// ====================================
+
 const base = import.meta.env.DEV
 
   ? 'http://127.0.0.1:5000'
@@ -39,13 +43,11 @@ function restore() {
       localStorage.getItem(key)
     );
 
-
     if (item?.expires > Date.now()) {
 
       return item.id;
 
     }
-
 
     localStorage.removeItem(key);
 
@@ -55,19 +57,20 @@ function restore() {
 
   }
 
-
   return null;
 
 }
 
+
+// ====================================
+// CHAT WIDGET COMPONENT
+// ====================================
 
 export default function ChatWidget() {
 
   const [open, setOpen] = useState(false);
 
   const [job, setJob] = useState(false);
-
-  const [locale, setLocale] = useState('auto');
 
   const [messages, setMessages] = useState([]);
 
@@ -89,7 +92,10 @@ export default function ChatWidget() {
   const log = useRef(null);
 
 
-  // Auto-scroll messages
+
+  // ====================================
+  // AUTO-SCROLL MESSAGES
+  // ====================================
 
   useEffect(() => {
 
@@ -129,9 +135,7 @@ export default function ChatWidget() {
             },
 
             body: JSON.stringify({
-
               sessionId: session.current
-
             }),
 
             signal: AbortSignal.timeout(8000)
@@ -142,7 +146,9 @@ export default function ChatWidget() {
 
 
         if (!response.ok) {
+
           throw Error();
+
         }
 
       }
@@ -152,7 +158,6 @@ export default function ChatWidget() {
 
       session.current = null;
 
-
       setRemember(false);
 
       setMessages([]);
@@ -160,6 +165,7 @@ export default function ChatWidget() {
       setInput('');
 
       setStatus('');
+
 
     } catch {
 
@@ -187,7 +193,9 @@ export default function ChatWidget() {
 
 
     if (!message || busy) {
+
       return;
+
     }
 
 
@@ -197,6 +205,9 @@ export default function ChatWidget() {
 
     setStatus('Connecting…');
 
+
+
+    // Add user message and empty AI response
 
     setMessages(old => [
 
@@ -213,11 +224,16 @@ export default function ChatWidget() {
       },
 
       {
+
         text: ''
+
       }
 
     ]);
 
+
+
+    // Update the latest AI response
 
     const update = (text, links = []) =>
 
@@ -226,11 +242,15 @@ export default function ChatWidget() {
         ...old.slice(0, -1),
 
         {
+
           text,
+
           links
+
         }
 
       ]);
+
 
 
     try {
@@ -252,7 +272,8 @@ export default function ChatWidget() {
 
           message,
 
-          locale,
+          // Automatically detect the visitor's language
+          locale: 'auto',
 
           remember,
 
@@ -268,6 +289,11 @@ export default function ChatWidget() {
       });
 
 
+
+      // ====================================
+      // HANDLE API ERRORS
+      // ====================================
+
       if (!response.ok) {
 
         const error = await response.json();
@@ -280,6 +306,9 @@ export default function ChatWidget() {
 
       }
 
+
+
+      // Verify streaming response format
 
       if (
 
@@ -296,6 +325,7 @@ export default function ChatWidget() {
         return;
 
       }
+
 
 
       // ====================================
@@ -318,19 +348,23 @@ export default function ChatWidget() {
       let complete = false;
 
 
+
       while (true) {
 
         const part = await reader.read();
 
 
         if (part.done) {
+
           break;
+
         }
 
 
         const lines = (
 
           buffer +
+
           part.value
 
         ).split('\n');
@@ -339,15 +373,24 @@ export default function ChatWidget() {
         buffer = lines.pop();
 
 
+
         for (const line of lines.filter(Boolean)) {
 
           const event = JSON.parse(line);
 
 
+
+          // Handle streaming errors
+
           if (event.error) {
+
             throw Error();
+
           }
 
+
+
+          // Store current conversation session
 
           if (event.sessionId) {
 
@@ -356,6 +399,9 @@ export default function ChatWidget() {
           }
 
 
+
+          // Display live processing status
+
           if (event.status) {
 
             setStatus(event.status);
@@ -363,7 +409,10 @@ export default function ChatWidget() {
           }
 
 
-          // Display verified text gradually
+
+          // ====================================
+          // DISPLAY VERIFIED TEXT GRADUALLY
+          // ====================================
 
           if (event.text) {
 
@@ -374,16 +423,21 @@ export default function ChatWidget() {
             update(reply);
 
 
+
             if (
 
               !window.matchMedia(
+
                 '(prefers-reduced-motion: reduce)'
+
               ).matches
 
             ) {
 
               await new Promise(resolve =>
+
                 setTimeout(resolve, 18)
+
               );
 
             }
@@ -391,17 +445,27 @@ export default function ChatWidget() {
           }
 
 
-          // Completed response
+
+          // ====================================
+          // COMPLETED RESPONSE
+          // ====================================
 
           if (event.done) {
 
             complete = true;
 
+
             update(
+
               reply,
+
               event.sources
+
             );
 
+
+
+            // Save conversation session for 30 days
 
             if (remember) {
 
@@ -414,7 +478,9 @@ export default function ChatWidget() {
                   id: session.current,
 
                   expires:
+
                     Date.now() +
+
                     30 * 86400000
 
                 })
@@ -430,9 +496,15 @@ export default function ChatWidget() {
       }
 
 
+
+      // Check whether the stream completed
+
       if (!complete) {
+
         throw Error();
+
       }
+
 
     } catch {
 
@@ -488,6 +560,7 @@ export default function ChatWidget() {
 
         >
 
+
           {/* HEADER */}
 
           <header
@@ -504,40 +577,8 @@ export default function ChatWidget() {
             </strong>
 
 
-            <select
 
-              aria-label="Language"
-
-              className="
-                rounded bg-blue-900 p-1
-              "
-
-              value={locale}
-
-              onChange={event =>
-                setLocale(event.target.value)
-              }
-
-            >
-
-              <option value="auto">
-                Auto
-              </option>
-
-              <option value="en">
-                English
-              </option>
-
-              <option value="hi">
-                हिन्दी
-              </option>
-
-              <option value="hg">
-                Hinglish
-              </option>
-
-            </select>
-
+            {/* RESET CHAT BUTTON */}
 
             <button
 
@@ -555,6 +596,9 @@ export default function ChatWidget() {
 
             </button>
 
+
+
+            {/* CLOSE CHAT BUTTON */}
 
             <button
 
@@ -577,8 +621,11 @@ export default function ChatWidget() {
           <div className="flex gap-2 p-3">
 
             {[
+
               'Portfolio Q&A',
+
               'Job match'
+
             ].map((name, index) => (
 
               <button
@@ -643,6 +690,9 @@ export default function ChatWidget() {
 
           >
 
+
+            {/* INITIAL MESSAGE */}
+
             {!messages.length && (
 
               <p>
@@ -660,9 +710,11 @@ export default function ChatWidget() {
             )}
 
 
+
             {/* SUGGESTED QUESTIONS */}
 
             {!messages.length &&
+
               !job &&
 
               [
@@ -699,7 +751,8 @@ export default function ChatWidget() {
             }
 
 
-            {/* DISPLAY MESSAGES */}
+
+            {/* DISPLAY CHAT MESSAGES */}
 
             {messages.map((message, index) =>
 
@@ -732,6 +785,9 @@ export default function ChatWidget() {
                   </p>
 
 
+
+                  {/* SOURCE LINKS */}
+
                   {message.links?.map(link => (
 
                     <a
@@ -745,7 +801,9 @@ export default function ChatWidget() {
                       "
 
                       onClick={() =>
+
                         setOpen(false)
+
                       }
 
                     >
@@ -761,6 +819,7 @@ export default function ChatWidget() {
               )
 
             )}
+
 
 
             {/* LIVE PROCESSING STATUS */}
@@ -798,6 +857,9 @@ export default function ChatWidget() {
 
           >
 
+
+            {/* CONVERSATION MEMORY */}
+
             <label className="text-xs">
 
               <input
@@ -825,6 +887,9 @@ export default function ChatWidget() {
             </label>
 
 
+
+            {/* MESSAGE INPUT */}
+
             <div className="my-2 flex items-center gap-2">
 
               <textarea
@@ -843,7 +908,9 @@ export default function ChatWidget() {
                 value={input}
 
                 onChange={event =>
+
                   setInput(event.target.value)
+
                 }
 
                 placeholder={
@@ -881,12 +948,17 @@ export default function ChatWidget() {
               />
 
 
+
+              {/* SEND BUTTON */}
+
               <button
 
                 aria-label="Send"
 
                 disabled={
+
                   busy || !input.trim()
+
                 }
 
                 className="
@@ -904,6 +976,9 @@ export default function ChatWidget() {
 
             </div>
 
+
+
+            {/* PRIVACY NOTICE */}
 
             <small>
 
